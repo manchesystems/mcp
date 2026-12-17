@@ -1,43 +1,38 @@
+![Manche MCP](assets/banner.svg)
+
 # Manche MCP
 
-> Model Context Protocol interface for dependency intelligence.
+Experimental MCP stdio server implementing a subset of protocol version `2025-03-26`. It exposes `inspect_snapshot`, `reverse_impact`, and `diff_snapshots` for caller-supplied data. No remote endpoints, transaction signing, prompts, resources, or live chain access.
 
-**Manche Systems** · Understand What Connects.
+## Configure a compatible MCP client
 
-## Overview
+```json
+{"mcpServers":{"manche":{"command":"node","args":["/absolute/path/to/mcp/src/index.mjs"]}}}
+```
 
-Manche Systems is designing dependency intelligence infrastructure for Robinhood Chain. This repository defines the scope of the MCP component within the proposed Manche Dependency Protocol (MDP).
+Start manually with `node src/index.mjs`; communicate using newline-delimited JSON-RPC. Client interoperability and newer protocol versions have not been verified.
 
-## Development status
+## Development
 
-Design specification / initial repository setup. Implementation, integration tests and production deployment are not established by this document. No working package, API endpoint or deployed contract is claimed here.
+Node.js 22+. No external packages.
 
-## Scope
+```sh
+git clone https://github.com/manchesystems/mcp.git
+cd mcp
+npm test
+```
 
-- Expose read-only contract inspection and discovery tools
-- Provide structured evidence and uncertainty metadata
-- Constrain requests by network, depth and resource limits
+## Layout
 
-## Engineering plan
+- `src/`: entrypoint and implementation
+- `vendor/`: pinned Core implementation and license
+- `examples/`: synthetic snapshot fixture
+- `test/`: unit tests
 
-- [ ] Specify tool schemas and trust boundaries.
-- [ ] Implement fixture-backed tools and validation tests.
-- [ ] Connect supported analysis services with explicit provenance.
+## Status
 
-**Proposed stack:** TypeScript / MCP (proposed).
+Local experimental baseline; production Robinhood Chain integration is planned, not established.
 
-## Design principles
+[Architecture](https://github.com/manchesystems/docs) · [Ecosystem](https://github.com/manchesystems) · [Website](https://manchesystems.pro) · [X](https://x.com/MancheSystemsHQ)
 
-- Preserve chain and block provenance; distinguish observations from inference.
-- Report missing data and unsupported capabilities rather than inventing results.
-- Keep interfaces versioned and testable; do not treat analysis as a guarantee of security.
-
-## Ecosystem
-
-[core](https://github.com/manchesystems/core) · [graph](https://github.com/manchesystems/graph) · [signal](https://github.com/manchesystems/signal) · [web](https://github.com/manchesystems/web) · [lab](https://github.com/manchesystems/lab) · [contracts](https://github.com/manchesystems/contracts) · [sdk](https://github.com/manchesystems/sdk) · [cli](https://github.com/manchesystems/cli) · [mcp](https://github.com/manchesystems/mcp) · [indexer](https://github.com/manchesystems/indexer)
-
-## Project
-
-[GitHub](https://github.com/manchesystems) · [X](https://x.com/MancheSystemsHQ)
-
-License terms are defined by applicable repository license files and third-party notices. Brand assets are not automatically licensed for reuse.
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [License](LICENSE)

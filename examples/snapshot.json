@@ -1,0 +1,16 @@
+{
+  "chainId": 1,
+  "blockNumber": 10,
+  "blockHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+  "edges": [
+    {
+      "from": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "to": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "kind": "call",
+      "confidence": "observed",
+      "evidence": [
+        "fixture:1"
+      ]
+    }
+  ]
+}
